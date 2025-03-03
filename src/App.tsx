@@ -267,7 +267,7 @@ const SessionSidebar = () => {
             <input
               type="text"
               placeholder="Type your question here..."
-              className="w-full border border-gray-200 rounded-md px-3 py-2 text-sm"
+              className="w-full border border-gray-200 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-indigo-400 transition-all"
               value={newContribution}
               onChange={(e) => setNewContribution(e.target.value)}
             />
@@ -430,18 +430,21 @@ const SessionSidebar = () => {
   
   // Render a single contribution
   const renderContribution = (contribution, isReply = false, parentId = null) => (
-    <div key={contribution.id} className="contribution-item rounded-md p-2 mb-2 hover:bg-blue-50 border-b border-gray-100">
+    <div key={contribution.id} className="contribution-item p-3">
       <div className="flex items-start">
         <img 
           src={contribution.user.avatar} 
           alt={contribution.user.name} 
-          className="w-8 h-8 rounded-full mr-2"
+          className="w-8 h-8 rounded-full mr-3"
         />
         <div className="flex-1 min-w-0">
-          <p className="text-sm font-medium text-gray-800">
-            {contribution.user.isYou ? 'You' : contribution.user.name}
-          </p>
-          <p className="text-sm text-gray-600 mt-1">{contribution.content}</p>
+          <div className="flex items-center">
+            <p className="text-sm font-medium text-gray-800">
+              {contribution.user.isYou ? 'You' : contribution.user.name}
+            </p>
+            <span className="ml-2 text-xs text-gray-400">{contribution.timestamp}</span>
+          </div>
+          <p className="text-sm text-gray-700 mt-1 leading-relaxed">{contribution.content}</p>
           
           {/* Resource details if applicable */}
           {contribution.type === 'resource' && contribution.resourceName && (
@@ -543,39 +546,39 @@ const SessionSidebar = () => {
   );
 
   return (
-    <div className="flex flex-col h-full bg-white w-full overflow-hidden">
+    <div className="flex flex-col h-full bg-white w-full overflow-hidden shadow-sm">
       {/* Session Info */}
-      <div className="p-3 border-b border-gray-200 bg-gray-50">
+      <div className="p-4 border-b border-gray-100">
         <h2 className="text-sm font-semibold text-gray-800 truncate">AI Ethical Frameworks Panel</h2>
         <div className="flex justify-between items-center mt-1">
           <span className="text-xs text-gray-500">Room 204 • 10:30-11:45 AM</span>
-          <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">
+          <span className="text-xs bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-full font-medium">
             75 attendees
           </span>
         </div>
       </div>
       
       {/* Tab Navigation */}
-      <div className="flex border-b border-gray-200">
+      <div className="flex border-b border-gray-100">
         <button 
-          className={`flex items-center px-3 py-2 text-sm font-medium ${activeTab === 'currentTopic' ? 'text-blue-600 border-b-2 border-blue-600' : 'text-gray-500 hover:text-gray-700'}`}
+          className={`sidebar-tab flex items-center px-4 py-3 text-sm font-medium ${activeTab === 'currentTopic' ? 'active' : 'text-gray-500 hover:text-gray-700'}`}
           onClick={() => setActiveTab('currentTopic')}
         >
-          <MessageCircle className="w-4 h-4 mr-1" />
+          <MessageCircle className="w-4 h-4 mr-1.5" />
           <span>Current Topic</span>
         </button>
         <button 
-          className={`flex items-center px-3 py-2 text-sm font-medium ${activeTab === 'allTopics' ? 'text-blue-600 border-b-2 border-blue-600' : 'text-gray-500 hover:text-gray-700'}`}
+          className={`sidebar-tab flex items-center px-4 py-3 text-sm font-medium ${activeTab === 'allTopics' ? 'active' : 'text-gray-500 hover:text-gray-700'}`}
           onClick={() => setActiveTab('allTopics')}
         >
-          <MessageSquare className="w-4 h-4 mr-1" />
+          <MessageSquare className="w-4 h-4 mr-1.5" />
           <span>Past Topics</span>
         </button>
         <button 
-          className={`flex items-center px-3 py-2 text-sm font-medium ${activeTab === 'attendees' ? 'text-blue-600 border-b-2 border-blue-600' : 'text-gray-500 hover:text-gray-700'}`}
+          className={`sidebar-tab flex items-center px-4 py-3 text-sm font-medium ${activeTab === 'attendees' ? 'active' : 'text-gray-500 hover:text-gray-700'}`}
           onClick={() => setActiveTab('attendees')}
         >
-          <Users className="w-4 h-4 mr-1" />
+          <Users className="w-4 h-4 mr-1.5" />
           <span>Attendees</span>
         </button>
       </div>
@@ -600,11 +603,12 @@ const SessionSidebar = () => {
                   </select>
                 </div>
               </div>
-              <div className="bg-blue-50 p-3 rounded-md border border-blue-100">
-                <h4 className="font-medium text-blue-800">
+              <div className="bg-indigo-50 p-4 rounded-lg shadow-sm">
+                <h4 className="font-medium text-indigo-800">
                   {topics.find(t => t.id === selectedTopic)?.title}
                 </h4>
-                <p className="text-xs text-blue-700 mt-1">
+                <p className="text-xs text-indigo-600 mt-1 flex items-center">
+                  <span className="w-2 h-2 bg-green-500 rounded-full inline-block mr-1.5"></span>
                   {contributions.filter(c => c.topicId === selectedTopic).length} contributions • Active now
                 </p>
               </div>
@@ -612,27 +616,27 @@ const SessionSidebar = () => {
             
             {/* Chat input */}
             <div className="mb-3">
-              <div className="flex justify-between mb-2 overflow-x-auto hide-scroll py-1">
+              <div className="flex justify-between mb-3 overflow-x-auto hide-scroll py-1 space-x-2">
                 <button 
-                  className={`text-xs px-2 py-1 rounded-full mr-1 flex-shrink-0 ${contributionType === 'insight' ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-700'}`}
+                  className={`type-btn flex-shrink-0 ${contributionType === 'insight' ? 'active' : ''}`}
                   onClick={() => setContributionType('insight')}
                 >
                   💡 Insight
                 </button>
                 <button 
-                  className={`text-xs px-2 py-1 rounded-full mr-1 flex-shrink-0 ${contributionType === 'question' ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-700'}`}
+                  className={`type-btn flex-shrink-0 ${contributionType === 'question' ? 'active' : ''}`}
                   onClick={() => setContributionType('question')}
                 >
                   ❓ Question
                 </button>
                 <button 
-                  className={`text-xs px-2 py-1 rounded-full mr-1 flex-shrink-0 ${contributionType === 'experience' ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-700'}`}
+                  className={`type-btn flex-shrink-0 ${contributionType === 'experience' ? 'active' : ''}`}
                   onClick={() => setContributionType('experience')}
                 >
                   🌟 Experience
                 </button>
                 <button 
-                  className={`text-xs px-2 py-1 rounded-full flex-shrink-0 ${contributionType === 'resource' ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-700'}`}
+                  className={`type-btn flex-shrink-0 ${contributionType === 'resource' ? 'active' : ''}`}
                   onClick={() => setContributionType('resource')}
                 >
                   📚 Resource
@@ -644,7 +648,7 @@ const SessionSidebar = () => {
                   {renderContributionForm()}
                 </div>
                 <button 
-                  className="ml-2 bg-blue-600 text-white p-2 rounded-md"
+                  className="ml-2 btn-primary p-2 rounded-md shadow-sm"
                   onClick={handleContribute}
                 >
                   <Send className="w-4 h-4" />
@@ -811,17 +815,17 @@ const SessionSidebar = () => {
 
 export default function App() {
   return (
-    <div className="flex h-screen bg-gray-100">
+    <div className="flex h-screen bg-slate-50">
       {/* Video Area (placeholder) */}
-      <div className="flex-1 bg-black flex items-center justify-center">
+      <div className="flex-1 bg-gray-900 flex items-center justify-center">
         <div className="text-white text-center">
-          <h2 className="text-2xl font-bold mb-2">Video Presentation</h2>
+          <h2 className="text-2xl font-semibold mb-2">Video Presentation</h2>
           <p className="text-gray-400">Main content would appear here</p>
         </div>
       </div>
       
       {/* Sidebar Chat */}
-      <div className="w-96 border-l border-gray-300 bg-white shadow-lg">
+      <div className="w-96 border-l border-gray-100 bg-white">
         <SessionSidebar />
       </div>
     </div>
