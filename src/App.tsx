@@ -430,7 +430,7 @@ const SessionSidebar = () => {
   
   // Render a single contribution
   const renderContribution = (contribution, isReply = false, parentId = null) => (
-    <div key={contribution.id} className="bg-gray-50 rounded-md p-3 border border-gray-100">
+    <div key={contribution.id} className="contribution-item rounded-md p-2 mb-2 hover:bg-blue-50 border-b border-gray-100">
       <div className="flex items-start">
         <img 
           src={contribution.user.avatar} 
@@ -458,52 +458,32 @@ const SessionSidebar = () => {
             </div>
           )}
           
-          <div className="flex justify-between items-center mt-2">
-            <div className="flex items-center">
-              <span className="text-xs text-gray-500">{contribution.timestamp}</span>
-              <span className="mx-1 text-gray-300">•</span>
-              <span className="text-xs text-gray-500">
-                {contribution.type === 'insight' && 'Insight'}
-                {contribution.type === 'question' && 'Question'}
-                {contribution.type === 'experience' && 'Experience'}
-                {contribution.type === 'resource' && 'Resource'}
-              </span>
-            </div>
-            <div className="flex space-x-2">
-              {!isReply && (
-                <>
-                  <button 
-                    className="flex items-center text-xs text-gray-500 hover:text-blue-600"
-                    onClick={() => handleBookmark(contribution.id)}
-                    title="Add to Notebook"
-                  >
-                    <Bookmark className="w-3 h-3 mr-1" />
-                    {contribution.bookmarks > 0 && contribution.bookmarks}
-                  </button>
-                  <button 
-                    className="flex items-center text-xs text-gray-500 hover:text-green-600"
-                    onClick={() => handleActionItem(contribution.id)}
-                    title="Add as Action Item"
-                  >
-                    <CheckSquare className="w-3 h-3 mr-1" />
-                    {contribution.actionItems > 0 && contribution.actionItems}
-                  </button>
-                </>
-              )}
+          <div className="flex justify-between items-center mt-1">
+            <span className="text-xs text-gray-500">{contribution.timestamp}</span>
+            <div className="flex space-x-1">
               <button 
-                className="flex items-center text-xs text-gray-500 hover:text-blue-600"
+                className="flex items-center text-xs text-gray-500 hover:text-blue-600 p-1"
                 onClick={() => handleVote(contribution.id, isReply, parentId)}
               >
-                <ThumbsUp className="w-3 h-3 mr-1" />
-                {contribution.votes}
+                <ThumbsUp className="w-3 h-3" />
+                {contribution.votes > 0 && <span className="ml-1">{contribution.votes}</span>}
               </button>
               {!isReply && (
                 <button 
-                  className="flex items-center text-xs text-gray-500 hover:text-blue-600"
+                  className="flex items-center text-xs text-gray-500 hover:text-blue-600 p-1"
                   onClick={() => setShowReplyForm(contribution.id)}
                 >
-                  <Reply className="w-3 h-3 mr-1" />
-                  {contribution.replies.length > 0 && contribution.replies.length}
+                  <Reply className="w-3 h-3" />
+                  {contribution.replies.length > 0 && <span className="ml-1">{contribution.replies.length}</span>}
+                </button>
+              )}
+              {!isReply && (
+                <button 
+                  className="flex items-center text-xs text-gray-500 hover:text-blue-600 p-1"
+                  onClick={() => handleBookmark(contribution.id)}
+                  title="Add to Notebook"
+                >
+                  <Bookmark className="w-3 h-3" />
                 </button>
               )}
             </div>
@@ -563,7 +543,7 @@ const SessionSidebar = () => {
   );
 
   return (
-    <div className="flex flex-col h-screen bg-white border-l border-gray-200 w-full max-w-sm">
+    <div className="flex flex-col h-full bg-white w-full overflow-hidden">
       {/* Session Info */}
       <div className="p-3 border-b border-gray-200 bg-gray-50">
         <h2 className="text-sm font-semibold text-gray-800 truncate">AI Ethical Frameworks Panel</h2>
@@ -630,43 +610,46 @@ const SessionSidebar = () => {
               </div>
             </div>
             
-            {/* Contribution input */}
-            <div className="mb-4">
-              <div className="flex mb-2">
+            {/* Chat input */}
+            <div className="mb-3">
+              <div className="flex justify-between mb-2 overflow-x-auto hide-scroll py-1">
                 <button 
-                  className={`text-xs px-2 py-1 rounded-full mr-2 ${contributionType === 'insight' ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-700'}`}
+                  className={`text-xs px-2 py-1 rounded-full mr-1 flex-shrink-0 ${contributionType === 'insight' ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-700'}`}
                   onClick={() => setContributionType('insight')}
                 >
-                  💡 Share Insight
+                  💡 Insight
                 </button>
                 <button 
-                  className={`text-xs px-2 py-1 rounded-full mr-2 ${contributionType === 'question' ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-700'}`}
+                  className={`text-xs px-2 py-1 rounded-full mr-1 flex-shrink-0 ${contributionType === 'question' ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-700'}`}
                   onClick={() => setContributionType('question')}
                 >
-                  ❓ Ask Question
+                  ❓ Question
                 </button>
                 <button 
-                  className={`text-xs px-2 py-1 rounded-full mr-2 ${contributionType === 'experience' ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-700'}`}
+                  className={`text-xs px-2 py-1 rounded-full mr-1 flex-shrink-0 ${contributionType === 'experience' ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-700'}`}
                   onClick={() => setContributionType('experience')}
                 >
-                  🌟 Share Experience
+                  🌟 Experience
                 </button>
                 <button 
-                  className={`text-xs px-2 py-1 rounded-full ${contributionType === 'resource' ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-700'}`}
+                  className={`text-xs px-2 py-1 rounded-full flex-shrink-0 ${contributionType === 'resource' ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-700'}`}
                   onClick={() => setContributionType('resource')}
                 >
-                  📚 Add Resource
+                  📚 Resource
                 </button>
               </div>
               
-              {renderContributionForm()}
-              
-              <button 
-                className="mt-2 w-full bg-blue-600 text-white py-2 rounded-md text-sm font-medium"
-                onClick={handleContribute}
-              >
-                Share with Group
-              </button>
+              <div className="flex items-end">
+                <div className="flex-1">
+                  {renderContributionForm()}
+                </div>
+                <button 
+                  className="ml-2 bg-blue-600 text-white p-2 rounded-md"
+                  onClick={handleContribute}
+                >
+                  <Send className="w-4 h-4" />
+                </button>
+              </div>
             </div>
             
             {/* Contributions List */}
@@ -828,10 +811,19 @@ const SessionSidebar = () => {
 
 export default function App() {
   return (
-    <main className="min-h-screen bg-gray-100 flex justify-center">
-      <div className="w-full max-w-screen-md">
+    <div className="flex h-screen bg-gray-100">
+      {/* Video Area (placeholder) */}
+      <div className="flex-1 bg-black flex items-center justify-center">
+        <div className="text-white text-center">
+          <h2 className="text-2xl font-bold mb-2">Video Presentation</h2>
+          <p className="text-gray-400">Main content would appear here</p>
+        </div>
+      </div>
+      
+      {/* Sidebar Chat */}
+      <div className="w-96 border-l border-gray-300 bg-white shadow-lg">
         <SessionSidebar />
       </div>
-    </main>
+    </div>
   )
 }
