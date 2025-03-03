@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import './App.css';
 
@@ -36,22 +35,22 @@ const SessionSidebar = () => {
   const [replyContent, setReplyContent] = useState('');
   const [resourceType, setResourceType] = useState('url');
   const [experienceType, setExperienceType] = useState('success');
-  
+
   // For resource fields
   const [resourceName, setResourceName] = useState('');
   const [resourceUrl, setResourceUrl] = useState('');
   const [resourceDescription, setResourceDescription] = useState('');
-  
+
   // Filter and sort options
   const [filterType, setFilterType] = useState('all');
   const [sortOption, setSortOption] = useState('popular');
-  
+
   const [topics, setTopics] = useState([
     { id: 1, title: 'AI Ethics Framework', count: 12, active: true },
     { id: 2, title: 'Regulatory Compliance', count: 8, active: false },
     { id: 3, title: 'Implementation Challenges', count: 5, active: false }
   ]);
-  
+
   // Simulated data
   useEffect(() => {
     // This would normally come from an API
@@ -130,13 +129,13 @@ const SessionSidebar = () => {
         replies: []
       }
     ];
-    
+
     setContributions(sampleContributions);
   }, []);
-  
+
   const handleContribute = () => {
     if (!newContribution.trim()) return;
-    
+
     const contribution = {
       id: Math.max(...contributions.map(c => c.id)) + 1,
       topicId: selectedTopic,
@@ -149,28 +148,28 @@ const SessionSidebar = () => {
       timestamp: 'Just now',
       replies: []
     };
-    
+
     // Add additional fields based on contribution type
     if (contributionType === 'resource' && resourceType === 'url') {
       contribution.resourceUrl = resourceUrl;
       contribution.resourceName = resourceName;
       contribution.resourceDescription = resourceDescription;
     }
-    
+
     if (contributionType === 'experience') {
       contribution.experienceType = experienceType;
     }
-    
+
     setContributions([contribution, ...contributions]);
     setNewContribution('');
     setResourceName('');
     setResourceUrl('');
     setResourceDescription('');
   };
-  
+
   const handleReply = (contributionId) => {
     if (!replyContent.trim()) return;
-    
+
     const reply = {
       id: Date.now(),
       user: { name: 'You', avatar: '/api/placeholder/32/32', isYou: true },
@@ -179,17 +178,17 @@ const SessionSidebar = () => {
       votes: 0,
       timestamp: 'Just now'
     };
-    
+
     setContributions(contributions.map(contribution => 
       contribution.id === contributionId 
         ? {...contribution, replies: [...contribution.replies, reply]}
         : contribution
     ));
-    
+
     setShowReplyForm(null);
     setReplyContent('');
   };
-  
+
   const handleVote = (id, isReply = false, parentId = null) => {
     if (isReply) {
       setContributions(contributions.map(contribution => 
@@ -212,7 +211,7 @@ const SessionSidebar = () => {
       ));
     }
   };
-  
+
   const handleBookmark = (id) => {
     setContributions(contributions.map(contribution => 
       contribution.id === id 
@@ -220,7 +219,7 @@ const SessionSidebar = () => {
         : contribution
     ));
   };
-  
+
   const handleActionItem = (id) => {
     setContributions(contributions.map(contribution => 
       contribution.id === id 
@@ -228,7 +227,7 @@ const SessionSidebar = () => {
         : contribution
     ));
   };
-  
+
   // Filter contributions based on active topic and filter settings
   const filteredContributions = contributions
     .filter(c => {
@@ -249,7 +248,7 @@ const SessionSidebar = () => {
         return a.id < b.id ? 1 : -1;
       }
     });
-  
+
   // Placeholder attendees data
   const attendees = [
     { id: 1, name: 'Dr. Sarah Chen', title: 'AI Ethics Researcher', match: 92 },
@@ -427,7 +426,7 @@ const SessionSidebar = () => {
         return null;
     }
   };
-  
+
   // Render a single contribution
   const renderContribution = (contribution, isReply = false, parentId = null) => (
     <div key={contribution.id} className="contribution-item p-3">
@@ -445,7 +444,7 @@ const SessionSidebar = () => {
             <span className="ml-2 text-xs text-gray-400">{contribution.timestamp}</span>
           </div>
           <p className="text-sm text-gray-700 mt-1 leading-relaxed">{contribution.content}</p>
-          
+
           {/* Resource details if applicable */}
           {contribution.type === 'resource' && contribution.resourceName && (
             <div className="mt-2 p-2 bg-gray-100 rounded text-xs">
@@ -460,7 +459,7 @@ const SessionSidebar = () => {
               )}
             </div>
           )}
-          
+
           <div className="flex justify-between items-center mt-1">
             <span className="text-xs text-gray-500">{contribution.timestamp}</span>
             <div className="flex space-x-1">
@@ -491,14 +490,14 @@ const SessionSidebar = () => {
               )}
             </div>
           </div>
-          
+
           {/* Replies */}
           {!isReply && contribution.replies.length > 0 && (
             <div className="mt-2 ml-4 space-y-2 border-l-2 border-gray-200 pl-3">
               {contribution.replies.map(reply => renderContribution(reply, true, contribution.id))}
             </div>
           )}
-          
+
           {/* Reply form */}
           {!isReply && showReplyForm === contribution.id && (
             <div className="mt-2 pt-2 border-t border-gray-200">
@@ -557,7 +556,7 @@ const SessionSidebar = () => {
           </span>
         </div>
       </div>
-      
+
       {/* Tab Navigation */}
       <div className="flex border-b border-gray-100">
         <button 
@@ -582,7 +581,7 @@ const SessionSidebar = () => {
           <span>Attendees</span>
         </button>
       </div>
-      
+
       {/* Content Area - Scrollable */}
       <div className="flex-1 overflow-y-auto">
         {activeTab === 'currentTopic' && (
@@ -613,7 +612,7 @@ const SessionSidebar = () => {
                 </p>
               </div>
             </div>
-            
+
             {/* Chat input */}
             <div className="mb-3">
               <div className="flex justify-between mb-3 overflow-x-auto hide-scroll py-1 space-x-2">
@@ -642,7 +641,7 @@ const SessionSidebar = () => {
                   📚 Resource
                 </button>
               </div>
-              
+
               <div className="flex items-end">
                 <div className="flex-1">
                   {renderContributionForm()}
@@ -655,7 +654,7 @@ const SessionSidebar = () => {
                 </button>
               </div>
             </div>
-            
+
             {/* Contributions List */}
             <div>
               <div className="flex justify-between items-center mb-2">
@@ -671,7 +670,7 @@ const SessionSidebar = () => {
                   </select>
                 </div>
               </div>
-              
+
               {/* Contribution Items */}
               <div className="space-y-3">
                 {filteredContributions
@@ -681,7 +680,7 @@ const SessionSidebar = () => {
             </div>
           </div>
         )}
-        
+
         {activeTab === 'allTopics' && (
           <div className="p-3">
             {/* Filter Controls */}
@@ -714,7 +713,7 @@ const SessionSidebar = () => {
                 </select>
               </div>
             </div>
-            
+
             {/* Topic List */}
             <div className="space-y-4 mb-4">
               {topics.map(topic => (
@@ -723,7 +722,7 @@ const SessionSidebar = () => {
                   <p className="text-xs text-gray-500 mt-1">
                     {contributions.filter(c => c.topicId === topic.id).length} contributions
                   </p>
-                  
+
                   {/* Show top contribution from each topic */}
                   {contributions
                     .filter(c => c.topicId === topic.id)
@@ -741,7 +740,7 @@ const SessionSidebar = () => {
                         </div>
                       </div>
                     ))}
-                    
+
                   <button 
                     className="text-xs text-blue-600 mt-2 hover:underline"
                     onClick={() => {
@@ -754,14 +753,14 @@ const SessionSidebar = () => {
                 </div>
               ))}
             </div>
-            
+
             {/* All Contributions (filtered) */}
             <div>
               <h3 className="text-sm font-semibold text-gray-700 mb-3">All Contributions</h3>
               <div className="space-y-3">
                 {filteredContributions.map(contribution => renderContribution(contribution))}
               </div>
-              
+
               {/* Generate Personalized Takeaways button (only appears after session ends) */}
               <div className="mt-4 p-3 bg-blue-50 rounded-md border border-blue-100">
                 <h4 className="text-sm font-medium text-blue-800">Session Complete</h4>
@@ -773,14 +772,14 @@ const SessionSidebar = () => {
             </div>
           </div>
         )}
-        
+
         {activeTab === 'attendees' && (
           <div className="p-3">
             <div className="flex justify-between items-center mb-3">
               <h3 className="text-sm font-semibold text-gray-700">Attendees</h3>
               <span className="text-xs text-gray-500">75 people</span>
             </div>
-            
+
             {/* Attendees list */}
             <div className="space-y-3">
               {attendees.map(attendee => (
@@ -801,7 +800,7 @@ const SessionSidebar = () => {
                   </div>
                 </div>
               ))}
-              
+
               <button className="mt-2 w-full border border-gray-200 text-gray-600 py-2 rounded-md text-sm">
                 View All Attendees
               </button>
@@ -823,7 +822,7 @@ export default function App() {
           <p className="text-gray-400">Main content would appear here</p>
         </div>
       </div>
-      
+
       {/* Sidebar Chat */}
       <div className="w-96 border-l border-gray-100 bg-white">
         <SessionSidebar />
